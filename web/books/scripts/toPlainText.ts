@@ -344,31 +344,50 @@ function makeMarkedLines(content: TextContent[], file: string): [BlockOf<MarkedL
 
   const fontNames = Map.groupBy(
     lines.flatMap(({ item }) => item.contents.map(({ str, fontName }) => ({ str, fontName }))),
+    ({ str }) => str,
+  );
+
+  const stringsByFontName = Map.groupBy(
+    lines.flatMap(({ item }) => item.contents.map(({ str, fontName }) => ({ str, fontName }))),
     ({ fontName }) => fontName,
   );
 
-  const italicFontNames: string[] = new Array(0);
   const italicPhrases = [
-    'Chapter',
-    'Dr. Bob and the nine men and women who here tell',
-    'The fifteen stories in this group tell of alcoholism at its',
-    'Among',
-    'This is the Foreword as it appeared in the first',
-    'recovery',
-    'Figures given in this foreword describe the',
-    'Alcoholics Anonymous',
-    'American',
-    'Willingness, honesty and open',
-    'need',
-    'How Forty-Two Alcoholics',
+    'This is the Foreword as it appeared in the first', // 1st foreword
+    'Figures given in this foreword describe the', // 2nd
+
+    ...Array.from({ length: 11 }, (_, i) => `Chapter ${i + 1}`), // Chapters 1-11
+
+    'How Forty-Two Alcoholics', // Personal stories intro pages
+
+    'Dr. Bob and the nine men and women who here tell', // Part I
+    'jails. Some were drinking heavily, and there had been occa-', // Part II
+    'Others wanted to die.', // Part III
+
+    'recovery depends upon A.A. unity.', // Twelve Traditions
+    'Willingness, honesty and open', // Spiritual Experience
+    'nominal cost through most A.A. groups or from Box', // Medical view on AA
+    'for World Service', // Twelve Concepts
+    ['The', 'Living', 'Church'], // The religious view on AA
     'los Doce Pasos',
   ];
 
-  fontNames.forEach(([{ str, fontName }]) => {
-    if (italicPhrases.some((x) => str.startsWith(x))) {
-      italicFontNames.push(fontName);
-    }
-  });
+  const italicFontNames = italicPhrases
+    .map((x) => {
+      if (typeof x === 'string') {
+        const str = x;
+        return fontNames.get(str)?.[0].fontName;
+      } else {
+        const phrases = x;
+        let result = undefined;
+        stringsByFontName.forEach((xs, fontName) => {
+          if (xs.every(({ str }) => phrases.includes(str))) result = fontName;
+        });
+
+        return result;
+      }
+    })
+    .filter((x) => typeof x === 'string');
 
   markLines(lines);
   markBrokenWords(lines);
