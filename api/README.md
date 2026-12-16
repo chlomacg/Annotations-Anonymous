@@ -1,6 +1,7 @@
 Requires docker.
 
 To set up a local dev environment:
+`npm i`
 `npm run setup`
 
 Then you can `npm run dev` here or at the project root (change the postgres credentials in .env first if you like)

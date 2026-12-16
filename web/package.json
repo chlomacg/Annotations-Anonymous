@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "convert-book-to": "npx tsx books/scripts/toPlainText.ts"
+    "convert-book-to": "npx tsx books/scripts/toPlainText.ts",
+    "publish-site": "./publish-site.sh"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
@@ -30,10 +31,12 @@
     "radix-ui": "^1.4.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "react-router-dom": "^7.18.7",
     "sonner": "^2.0.7",
     "superjson": "^2.2.6",
     "tailwind-merge": "^3.4.0",
-    "tailwindcss": "^4.1.18"
+    "tailwindcss": "^4.3.0",
+    "title-case": "^4.3.2"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",

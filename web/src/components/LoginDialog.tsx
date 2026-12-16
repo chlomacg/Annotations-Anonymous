@@ -14,7 +14,7 @@ export function LoginDialog({
   const signIn = async () => {
     await authClient.signIn.social({
       provider: 'google',
-      callbackURL: 'http://localhost:5173/',
+      callbackURL: 'https://annotationsanonymous.com/social',
     });
   };
 
