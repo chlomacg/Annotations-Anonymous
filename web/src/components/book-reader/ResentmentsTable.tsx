@@ -4,13 +4,13 @@ export function ResentmentsTable() {
       <thead>
         <tr>
           <th className="min-w-1/4 py-4">
-            <i className="font-normal font-italic text-base">I’m resentful at:</i>
+            <i className="font-normal font-italic">I’m resentful at:</i>
           </th>
           <th className="max-w-2xs py-4">
-            <i className="font-normal font-italic text-base">The Cause</i>
+            <i className="font-normal font-italic">The Cause</i>
           </th>
           <th className="py-4">
-            <i className="font-normal font-italic text-base">Affects my:</i>
+            <i className="font-normal font-italic">Affects my:</i>
           </th>
         </tr>
       </thead>

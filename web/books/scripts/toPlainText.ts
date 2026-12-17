@@ -1086,7 +1086,7 @@ const titles = makeRecord(
     'Appendices',
     'The A.A. Tradition',
     'The Twelve Traditions',
-    ['( THE LONG FORM )', 'Twelve Traditions, Long Form'],
+    ['( THE LONG FORM )', 'TWELVE TRADITIONS, LONG FORM'],
     'Spiritual Experience',
     'The Medical View On A.A.',
     'The Lasker Award',

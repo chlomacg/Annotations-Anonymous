@@ -98,18 +98,18 @@ ol.list-alpha-parentheses li::marker {
 }
 
 .dark {
-  --background: var(--color-stone-900);
-  --foreground: var(--color-taupe-200);
+  --background: var(--color-taupe-900);
+  --foreground: var(--color-taupe-100);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
+  --primary: var(--color-orange-800);
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --secondary-foreground: var(--color-orange-200);
+  --muted: var(--color-taupe-700);
+  --muted-foreground: var(--color-taupe-400);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);

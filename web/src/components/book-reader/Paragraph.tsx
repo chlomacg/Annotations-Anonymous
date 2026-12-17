@@ -10,7 +10,7 @@ export function Paragraph({
   children: React.ReactNode;
 }) {
   return (
-    <p className={`${className ?? ''} text-justify text-lg font-serif`}>
+    <p className={className ?? ''}>
       {bigLetter}
       {space}
       {children}
