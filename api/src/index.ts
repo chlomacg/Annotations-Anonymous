@@ -9,7 +9,12 @@ const port = 4000;
 
 const app = express();
 
-const whitelist = [`http://localhost:5173`, `http://localhost:5174`];
+const whitelist = [
+  `http://localhost:5173`,
+  `http://localhost:5174`,
+  'https://annotationsanonymous.com',
+  'https://www.annotationsanonymous.com',
+];
 const authCorsOptions: cors.CorsOptions = {
   credentials: true, // This is important.
   origin: whitelist,
@@ -18,14 +23,14 @@ const authCorsOptions: cors.CorsOptions = {
 
 app.use(
   '/trpc',
-  cors(),
+  cors(authCorsOptions),
   trpcExpress.createExpressMiddleware({
     router: appRouter,
     createContext,
   }),
 );
 
-app.all('/api/auth/{*any}', cors(authCorsOptions), toNodeHandler(auth));
+app.all('/auth/{*any}', cors(authCorsOptions), toNodeHandler(auth));
 
 app.listen(port, () => {
   console.log(`TRPC and better auth listening on port ${port}`);

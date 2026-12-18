@@ -10,7 +10,8 @@ export const auth = betterAuth({
   }),
 
   baseURL: process.env.BETTER_AUTH_URL,
-  trustedOrigins: ['http://localhost:5173'],
+  basePath: '/auth',
+  trustedOrigins: ['https://annotationsanonymous.com', 'https://www.annotationsanonymous.com', 'http://localhost:5173'],
 
   socialProviders: {
     google: {
