@@ -24,7 +24,7 @@ export function BigBookReader() {
           <button
             id="menu"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="w-fit px-2 mt-1 h-10 rounded-lg bg-(--color-background) dark:text-taupe-400 dark:border-taupe-400 font-serif border "
+            className="cursor-pointer w-fit px-2 mt-4 h-10 rounded-lg bg-(--color-background) dark:text-taupe-400 dark:border-taupe-400 font-serif border "
           >
             Menu
           </button>
