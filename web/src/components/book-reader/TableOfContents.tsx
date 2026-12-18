@@ -61,10 +61,9 @@ export function TableOfContents({
     setSelectedItem(null);
 
     const winnerIndex = Math.floor(Math.random() * links.length);
-    const totalSteps = links.length * 2 + winnerIndex;
-    let step = 0;
-
-    const tick = () => {
+    const totalSteps = links.length + winnerIndex;
+    const tick = (totalTime: number) => {
+      const step = Math.floor((totalSteps / 88) * (105 + -800 / (totalTime + 7.5)));
       const current = step % links.length;
       setActiveItem(links[current]);
 
@@ -76,18 +75,13 @@ export function TableOfContents({
           const winnerAnchor = itemRefs.current[winnerIndex];
           winnerAnchor.click();
           closeMenu();
-        }, 2900);
+        }, 1500);
         return;
       }
-
-      step += 1;
-      // Ease out: start fast, slow down near the end
-      const progress = step / totalSteps;
-      const delay = 50 + Math.pow(progress, 4) * 240;
-      timeoutRef.current = setTimeout(tick, delay);
+      timeoutRef.current = setTimeout(() => tick(totalTime + 0.1), 10);
     };
 
-    tick();
+    tick(0);
   };
 
   const menu = (
