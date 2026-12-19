@@ -14,6 +14,24 @@ import {
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 
+export const readingProgress = pgTable(
+  'reading_progress',
+  {
+    userId: uuid('user_id').notNull(),
+    chapterId: varchar('chapter_name', { length: 24 }).notNull(),
+    paragraphIndexLastRead: integer('paragraph_index_last_read').notNull(),
+    lastReadOn: timestamp('last_read_on', { mode: 'date' }).defaultNow().notNull(),
+  },
+  (table) => [
+    foreignKey({
+      columns: [table.userId],
+      foreignColumns: [account.userId],
+      name: 'reading_progress_userid_fkey',
+    }),
+    primaryKey({ columns: [table.userId, table.chapterId], name: 'reading_progress_pkey' }),
+  ],
+);
+
 export const draft = pgTable('draft', {
   authorId: uuid('author_id').primaryKey().notNull(),
   authorHandle: varchar('author_handle', { length: 24 }).notNull(),
