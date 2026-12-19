@@ -18,7 +18,7 @@ export const readingProgress = pgTable(
   'reading_progress',
   {
     userId: uuid('user_id').notNull(),
-    chapterId: varchar('chapter_name', { length: 24 }).notNull(),
+    chapterId: varchar('chapter_id', { length: 64 }).notNull(),
     paragraphIndexLastRead: integer('paragraph_index_last_read').notNull(),
     lastReadOn: timestamp('last_read_on', { mode: 'date' }).defaultNow().notNull(),
   },
