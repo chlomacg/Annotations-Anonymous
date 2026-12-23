@@ -36,3 +36,7 @@ export type Footnote = {
   kind: 'footnote';
   symbol: string;
 };
+export type StoryNumber = {
+  kind: 'story number';
+  storyNumber: number;
+};

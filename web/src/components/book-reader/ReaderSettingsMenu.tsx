@@ -1,5 +1,4 @@
 import { shallowEqual, fontSizes, type Setter, fontOptions } from '@/lib/utils';
-import { useState } from 'react';
 import { Toggle } from '../my-ui/Toggle';
 import { StepperSlider } from '../my-ui/StepperSlider';
 
@@ -7,12 +6,15 @@ export function ReaderSettingsMenu({
   menuOpen,
   settings,
   saveSettings,
+  unsavedSettings,
+  setUnsavedSettings,
 }: {
   menuOpen: boolean;
   settings: Settings;
   saveSettings: Setter<Settings>;
+  unsavedSettings: Settings;
+  setUnsavedSettings: Setter<Settings>;
 }) {
-  const [unsavedSettings, setUnsavedSettings] = useState(settings);
   const toggleJustifyText = () => setUnsavedSettings({ ...unsavedSettings, justifyText: !unsavedSettings.justifyText });
   const setFontSize = (fontSize: FontSize) => setUnsavedSettings({ ...unsavedSettings, fontSize });
   const setFont = (font: Font) => setUnsavedSettings({ ...unsavedSettings, font });

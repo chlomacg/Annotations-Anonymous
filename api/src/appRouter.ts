@@ -4,15 +4,22 @@ import { db } from './db';
 import superjson from 'superjson';
 import { type ChangeFieldIn, json, type Simplify } from './util';
 import { type PortableTextBlock } from '@portabletext/editor';
+import { auth } from './auth';
+import { CreateExpressContextOptions } from '@trpc/server/adapters/express';
+import { fromNodeHeaders } from 'better-auth/node';
 
 // created for each request
-export const createContext = () => ({
-  user: {
-    id: '019c1b31-7ad1-7a6d-aafa-7d31aebd4547',
-    handle: 'mushchlo',
-    displayName: 'Chloe M',
-  },
-});
+export async function createContext({ req, res }: CreateExpressContextOptions) {
+  const headers = fromNodeHeaders(req.headers);
+  const session = await auth.api.getSession({ headers });
+
+  return {
+    req,
+    res,
+    user: session?.user,
+    session: session?.session,
+  };
+}
 type Context = Awaited<ReturnType<typeof createContext>>;
 const t = initTRPC.context<Context>().create({
   transformer: superjson,
@@ -155,6 +162,51 @@ export const appRouter = t.router({
         }
       }),
     // postReply:
+  },
+
+  book: {
+    setReadingProgress: authedProcedure
+      .input(z.object({ chapterId: z.string(), paragraphIndexLastRead: z.int() }))
+      .mutation(async ({ input, ctx }) => {
+        const user_id = ctx.user.id;
+        const { chapterId: chapter_id, paragraphIndexLastRead: paragraph_index_last_read } = input;
+
+        await db
+          .insertInto('readingProgress')
+          .values({
+            user_id,
+            chapter_id,
+            paragraph_index_last_read,
+          })
+          .onConflict((oc) =>
+            oc.column('user_id').doUpdateSet((eb) => ({
+              chapter_id: eb.ref('excluded.chapter_id'),
+              paragraph_index_last_read: eb.ref('excluded.paragraph_index_last_read'),
+              last_read_on: new Date(),
+            })),
+          )
+          .execute();
+      }),
+    getReadingProgress: authedProcedure.input(z.string()).query(async ({ input, ctx }) => {
+      const userId = ctx.user.id;
+
+      return await db
+        .selectFrom('readingProgress')
+        .selectAll()
+        .where('user_id', '=', userId)
+        .where('chapter_id', '=', input)
+        .execute();
+    }),
+    getMostRecentlyReadChapter: authedProcedure.query(async ({ ctx }) => {
+      const userId = ctx.user.id;
+
+      return await db
+        .selectFrom('readingProgress')
+        .select(['chapter_id', 'paragraph_index_last_read', 'last_read_on'])
+        .where('user_id', '=', userId)
+        .orderBy('last_read_on', 'desc')
+        .executeTakeFirst();
+    }),
   },
 });
 export type AppRouter = typeof appRouter;

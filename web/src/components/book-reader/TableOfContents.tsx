@@ -17,6 +17,8 @@ export function TableOfContents({
   const [settingsPaneOpen, setSettingsPaneState] = useState(false);
   const [gearSpinning, setGearSpinning] = useState(false);
 
+  const [unsavedSettings, setUnsavedSettings] = useState(settings);
+
   const links = titlesAndLinks.flatMap((el) => (Array.isArray(el) ? el.slice(1).map(({ link }) => link) : el.link));
 
   const [activeItem, setActiveItem] = useState<string | null>(null);
@@ -140,7 +142,7 @@ export function TableOfContents({
   return (
     <aside
       id="sidebar"
-      className={`${open ? '' : 'translate-x-full'} bg-(--color-background) z-60 overflow-y-auto fixed inset-y-0 right-0 w-64 transform transition-transform duration-300 ease-in-out`}
+      className={`${open ? '' : 'translate-x-full'} ${unsavedSettings.font} ${unsavedSettings.fontSize} bg-(--color-background) z-60 overflow-y-auto fixed inset-y-0 right-0 w-64 transform transition-transform duration-300 ease-in-out`}
     >
       <div className="flex items-center justify-between border-b border-taupe-800 px-6 py-4">
         <button
@@ -162,7 +164,13 @@ export function TableOfContents({
           </svg>
         </button>
       </div>
-      <ReaderSettingsMenu menuOpen={settingsPaneOpen} settings={settings} saveSettings={saveSettings} />
+      <ReaderSettingsMenu
+        menuOpen={settingsPaneOpen}
+        settings={settings}
+        saveSettings={saveSettings}
+        unsavedSettings={unsavedSettings}
+        setUnsavedSettings={setUnsavedSettings}
+      />
 
       <nav className="bg-(--color-background) space-y-4 px-4 z-20" ref={containerRef}>
         <button
