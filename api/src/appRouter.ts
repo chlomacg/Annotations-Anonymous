@@ -5,7 +5,7 @@ import superjson from 'superjson';
 import { type ChangeFieldIn, json, type Simplify } from './util';
 import { type PortableTextBlock } from '@portabletext/editor';
 import { auth } from './auth';
-import { CreateExpressContextOptions } from '@trpc/server/adapters/express';
+import { type CreateExpressContextOptions } from '@trpc/server/adapters/express';
 import { fromNodeHeaders } from 'better-auth/node';
 
 // created for each request
@@ -187,15 +187,10 @@ export const appRouter = t.router({
           )
           .execute();
       }),
-    getReadingProgress: authedProcedure.input(z.string()).query(async ({ input, ctx }) => {
+    getAllReadingProgress: authedProcedure.query(async ({ ctx }) => {
       const userId = ctx.user.id;
 
-      return await db
-        .selectFrom('readingProgress')
-        .selectAll()
-        .where('user_id', '=', userId)
-        .where('chapter_id', '=', input)
-        .execute();
+      return await db.selectFrom('readingProgress').selectAll().where('user_id', '=', userId).execute();
     }),
     getMostRecentlyReadChapter: authedProcedure.query(async ({ ctx }) => {
       const userId = ctx.user.id;
