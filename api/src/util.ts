@@ -13,3 +13,11 @@ export type ChangeFieldIn<T, KF extends keyof T, TF> = {
 } & {
   [P in KF]: TF;
 };
+
+type CamelToSnake<S extends string> = S extends `${infer T}${infer U}`
+  ? `${T extends Capitalize<T> ? '_' : ''}${Lowercase<T>}${CamelToSnake<U>}`
+  : S;
+
+export type SnakeCaseKeys<T> = {
+  [K in keyof T as CamelToSnake<K & string>]: T[K];
+};

@@ -98,7 +98,10 @@ export const appRouter = t.router({
     },
     send: authedProcedure.input(portableTextValidator).mutation(async (opts) => {
       const content = json(opts.input);
-      const { id: author_id, handle: author_handle, displayName: author_display_name } = opts.ctx.user;
+      const { id: author_id } = opts.ctx.user;
+
+      const author_display_name = '';
+      const author_handle = '';
 
       const storedPost = await db
         .insertInto('post')
@@ -172,7 +175,7 @@ export const appRouter = t.router({
         const { chapterId: chapter_id, paragraphIndexLastRead: paragraph_index_last_read } = input;
 
         await db
-          .insertInto('readingProgress')
+          .insertInto('reading_progress')
           .values({
             user_id,
             chapter_id,
@@ -189,13 +192,13 @@ export const appRouter = t.router({
     getAllReadingProgress: authedProcedure.query(async ({ ctx }) => {
       const userId = ctx.user.id;
 
-      return await db.selectFrom('readingProgress').selectAll().where('user_id', '=', userId).execute();
+      return await db.selectFrom('reading_progress').selectAll().where('user_id', '=', userId).execute();
     }),
     getMostRecentlyReadChapter: authedProcedure.query(async ({ ctx }) => {
       const userId = ctx.user.id;
 
       return await db
-        .selectFrom('readingProgress')
+        .selectFrom('reading_progress')
         .select(['chapter_id', 'paragraph_index_last_read', 'last_read_on'])
         .where('user_id', '=', userId)
         .orderBy('last_read_on', 'desc')

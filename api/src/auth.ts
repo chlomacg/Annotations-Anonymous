@@ -13,22 +13,22 @@ export const auth = betterAuth({
   basePath: '/auth',
   trustedOrigins: ['https://annotationsanonymous.com', 'https://www.annotationsanonymous.com', 'http://localhost:5173'],
 
-  user: {
-    additionalFields: {
-      handle: {
-        type: 'string',
-        required: true,
-        unique: true,
-        input: true,
-      },
-      displayName: {
-        type: 'string',
-        required: true,
-        unique: false,
-        input: false,
-      },
-    },
-  },
+  // user: {
+  //   additionalFields: {
+  //     handle: {
+  //       type: 'string',
+  //       required: true,
+  //       unique: true,
+  //       input: true,
+  //     },
+  //     displayName: {
+  //       type: 'string',
+  //       required: true,
+  //       unique: false,
+  //       input: false,
+  //     },
+  //   },
+  // },
 
   socialProviders: {
     google: {
