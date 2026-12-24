@@ -25,7 +25,7 @@ export const readingProgress = pgTable(
   (table) => [
     foreignKey({
       columns: [table.userId],
-      foreignColumns: [account.id],
+      foreignColumns: [user.id],
       name: 'reading_progress_userid_fkey',
     }),
     primaryKey({ columns: [table.userId, table.chapterId], name: 'reading_progress_pkey' }),
