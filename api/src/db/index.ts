@@ -1,5 +1,5 @@
 import { Pool } from 'pg';
-import { Kysely, PostgresDialect } from 'kysely';
+import { CamelCasePlugin, Kysely, PostgresDialect } from 'kysely';
 import { type Kyselify } from 'drizzle-orm/kysely';
 import * as tables from './schema';
 import { drizzle } from 'drizzle-orm/postgres-js';
@@ -19,4 +19,5 @@ export type DB = {
 
 export const db = new Kysely<DB>({
   dialect,
+  plugins: [new CamelCasePlugin()],
 });

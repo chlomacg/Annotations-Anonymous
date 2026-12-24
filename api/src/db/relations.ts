@@ -1,5 +1,5 @@
 import { relations } from 'drizzle-orm/relations';
-import { user, session, account, post, like, repost } from './schema';
+import { user, session, account, post, like, repost, readingProgress } from './schema';
 
 export const sessionRelations = relations(session, ({ one }) => ({
   user: one(user, {
@@ -11,6 +11,13 @@ export const sessionRelations = relations(session, ({ one }) => ({
 export const userRelations = relations(user, ({ many }) => ({
   sessions: many(session),
   accounts: many(account),
+}));
+
+export const readingProgressRelations = relations(readingProgress, ({ one }) => ({
+  user: one(user, {
+    fields: [readingProgress.userId],
+    references: [user.id],
+  }),
 }));
 
 export const accountRelations = relations(account, ({ one }) => ({
