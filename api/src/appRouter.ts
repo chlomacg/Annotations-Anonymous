@@ -179,8 +179,7 @@ export const appRouter = t.router({
             paragraph_index_last_read,
           })
           .onConflict((oc) =>
-            oc.column('user_id').doUpdateSet((eb) => ({
-              chapter_id: eb.ref('excluded.chapter_id'),
+            oc.columns(['user_id', 'chapter_id']).doUpdateSet((eb) => ({
               paragraph_index_last_read: eb.ref('excluded.paragraph_index_last_read'),
               last_read_on: new Date(),
             })),
